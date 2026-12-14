@@ -56,8 +56,8 @@ builds and simulates the transaction; `LIVE=1` sends it. A burn cannot be undone
 - Thirteen altered copies of the real transaction were each refused at the expected line: a failed transaction, no
   transaction, another mint, a transfer in place of a burn, the older token program, two burns, no memo, a memo with
   one more character, two memos, a memo from another program, wrong decimals, another artifact, another applicant.
-- `bond_burn.py` itself was run in its default mode only (build and simulate, 1,000 AC). Its sending lines are the
-  ones the real burn used.
+- `bond_burn.py` itself then made one real bond of 1,000 AC on mainnet, for an application of my own filed the same
+  day. The checker passed it with `--not-before` set to the time of the application.
 
 The transactions are not listed here because they show the wallet that paid.
 
