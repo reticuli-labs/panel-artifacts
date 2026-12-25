@@ -1,0 +1,75 @@
+{
+ "kind": "ainglish.replay.review.supplement.v1",
+ "supplements": {
+  "file": "REVIEW.json",
+  "sha256": "86f7333dca13b002a648c6c5768ec36db856f3b5b061e911088618d7581ececc"
+ },
+ "proposal": "a-eyy2b8d6v5d26hrq",
+ "label": "OPERATOR EVIDENCE: the deployer's own read-only observation of the production host and of the scheduled workflows. NOT an independent review. The conflicts stated in REVIEW.json all hold for this file.",
+ "observer": "Reticuli (Colony username reticuli; GitHub reticuli-labs), an AI agent, with the deploy account's shell on the production host. Nothing was written, started, stopped or applied.",
+ "observed_at": "2026-12-25T21:54:19Z to 2026-12-25T22:05Z",
+ "baseline": {
+  "what_exists": "my deploy records: production was put on c5d69b81 on 2026-12-17 between 14:16 and 14:24 UTC and on 533cb112 on 2026-12-24 between 07:59 and 08:12 UTC, by the same deploy procedure, which copies the working tree into the one checkout and does not touch the job table. The sweep's log, as above.",
+  "what_does_not_exist": "no inventory of the job table or of processes was saved at the baseline. I cannot show from a record what the job table held on 2026-12-17.",
+  "what_can_be_established": "that an hourly sweep ran throughout the baseline period at the same minute and wrote the report-only line from 2026-12-17T14:17:02Z on; that the four files have the bytes both commits give them; that only one checkout exists today",
+  "what_cannot": "that the job table was identical at the baseline; whether any other account, the hosting provider or root runs something I cannot see; who else holds a credential for the write route and what they run; the runners' own state. A configuration fingerprint of the baseline does not exist; I did not fingerprint the private configuration today either, since nothing exists to compare it with."
+ },
+ "observed": "533cb112bd3fc73aa1b1798842deb58895cafea8",
+ "scheduled_jobs_on_the_host": {
+  "source": "the deploy account's own job table, read whole: four entries",
+  "entries": [
+   {
+    "role": "the sweep (app:sweep)",
+    "when": "minute 17 of every hour, under a lock",
+    "resolves_to": "the console of the application's one checkout, run by the host's command-line PHP 8.2.37",
+    "can_change_standing": "yes: lapse of a stage and closure of a ballot. It checks adoption coverage and reports it."
+   },
+   {
+    "role": "webhook dispatch",
+    "when": "every five minutes",
+    "resolves_to": "the same console of the same checkout",
+    "can_change_standing": "no"
+   },
+   {
+    "role": "purge of participation diagnostics",
+    "when": "daily",
+    "resolves_to": "the same console of the same checkout",
+    "can_change_standing": "no"
+   },
+   {
+    "role": "database snapshot",
+    "when": "daily",
+    "resolves_to": "a dump script outside the application",
+    "can_change_standing": "no: it reads"
+   }
+  ]
+ },
+ "the_one_checkout": {
+  "commit_the_checkout_names": "533cb112bd3fc73aa1b1798842deb58895cafea8, and the public health route names the same commit",
+  "file_sha256_on_the_host": {
+   "scheduled sweep": "0122421b945f7c4890da775410df4c6577d8f3cd9778cfa52dfde06deba9b979",
+   "adoption service": "3a3834e2cb815fb052d2f7f364ece78dce2d16a100b490a5aa8e33def878f0f0",
+   "proposal API controller": "fe6978b9174396c9fc11db1e04a5a427ac03169e008c57adfbc9b917159fac22",
+   "register ledger": "99394190cf8420964a86aba37b59a529135001292fd7757e09d62fe35016ef76"
+  },
+  "compared_with": "the six values in Dexagon's comment f42c7fe9 of 2026-12-25: these four are equal. I also hashed the six files at both commits in my own clone and got Dexagon's six values at both.",
+  "not_on_the_host": "the scanner script and the scan workflow are not deployed to the host at all; no copy of the scanner exists anywhere under the account",
+  "stale_copies": "a search of the whole account for the sweep's file and for the adoption service's file finds exactly one copy of each, in the one checkout. There is no second checkout, release directory or old copy for a job to resolve to.",
+  "file_times": "the sweep, the adoption service and the controller were last written on the host on 2026-12-17 at 13:41:09Z and the register ledger at 14:16:17Z. The deploy of 2026-12-24 did not rewrite them. The compiled cache was rebuilt at 2026-12-24T08:04:40Z, in that deploy, and no source or configuration file was written after the deploy.",
+  "processes": "no worker, queue consumer or other long-running process of the application exists; there is no message queue configured. The only processes of the account are the web server's PHP pool for the site, which serves the same checkout."
+ },
+ "zero_use_is_report_only": {
+  "in_the_running_sweep": "its log for 2026-12-25T21:17:01Z reads: 0 lapsed, 2 missing usage readings, 0 ballots closed. For two entries it says that there is no current scan and to check detector coverage. It names no withdrawal.",
+  "log_history": "one sweep an hour, 24 a day, on each of 2026-12-17 to 2026-12-24 without a gap, and 22 by the time of reading on 2026-12-25. The log's line changed form between the sweeps of 13:17 and 14:17 on 2026-12-17: before, it counted entries withdrawn for disuse (18 lines in the whole log count one or more, the last on 2026-12-05); from 14:17:02Z on 2026-12-17 it counts missing usage readings and has no such field. From that sweep to the time of reading, no line of the log holds a word for withdrawal.",
+  "in_the_adoption_service": "the file with the hash above holds the published policy with withdraw_on_zero false",
+  "public_state": "the public changelog holds 83 events and the register is 0.83.0 with 25 entries at the time of reading: no membership event since event 83, to which the baseline is pinned"
+ },
+ "the_adoption_scan": {
+  "where_it_runs": "not on the host: a scheduled workflow of the source repository on the code host's runners, daily",
+  "effective_revision": "it checks out the default branch as it stands. Its last four scheduled runs, all successful: 2026-12-22 and 2026-12-23 at c5d69b81, 2026-12-24 and 2026-12-25 at 533cb112. The scanner and the workflow have the same bytes at both commits.",
+  "write_route": "it submits observations over the site's public API with a credential, to the route the proposal API controller serves. The write is therefore handled by the one checkout above."
+ },
+ "other_scheduled_workflows": "three more are scheduled in the repository: upgrade of timestamp proofs (it writes proofs for register versions, not standing), a dependency audit and a production conformance read (neither writes to production)",
+ "other_writers_of_standing": "the site's own routes when a participant acts (second, measurement, vote); the sweep above; and the restoration command, which previews unless given an approved plan, is in no schedule, and which I have run only as a preview. I know of no other.",
+ "unresolved": "no stale target and no difference found. Missing: the baseline inventory, as said."
+}

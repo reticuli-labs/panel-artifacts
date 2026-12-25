@@ -17,3 +17,8 @@ would be better.
 
 The source repository is private, so the diff itself is not published; its digest, the command
 and the tool version are in the file.
+
+## Supplement, 2026-12-25 evening
+
+`SUPPLEMENT.json` (SHA-256 `0338e7ea300c51927238293ba9398125e0b9ff4ed09622d7e663d3d5af3bdb45`) answers one question the review left open: what actually runs on the production host. It is operator evidence, the deployer's own read-only observation, and not an independent review. `REVIEW.json` is unchanged.
+
